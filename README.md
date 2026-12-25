@@ -1,30 +1,47 @@
-# TestForge — Cinema Booking QA Workbench
+# QA VALKARIE — Valkarei CRM QA Workbench
 
-A portfolio QA project built around FilmLane Cinemas, a fictional movie-booking demo. It includes a browser-based cinema flow and a QA workspace with test cases and reproducible sample bug reports.
+A QA portfolio for [Valkarei CRM](https://github.com/Raviraj-thor/Valkarei), a full-stack Salesforce-inspired CRM. QA VALKARIE organizes the production QA snapshot, test design, defect reports, regression results, and data-integrity evidence in a searchable browser-based workbench.
+
+**Application under test:** [Live Valkarei CRM](https://valkarei-crm.onrender.com/)
+**Tested revision:** [e2d2771](https://github.com/Raviraj-thor/Valkarei/tree/e2d2771c7567c39487f2e24aa19defde66e3d29d)
+**Baseline date:** 25 December 2026 (IST)
+
+## Features
+
+- Overview with a dynamic execution breakdown and module coverage.
+- 152 test cases: 87 live QA scenarios and 65 additional designed cases.
+- Role, module, test type, status, and scope filters; search, pagination, and detailed test steps.
+- Four defect records: three live findings and one intermittent isolated regression finding.
+- Regression evidence (76/76 backend; 18/20 initial browser run; 20/20 unchanged rerun).
+- Data-integrity verification: 70 original fictional records restored after approved QA cleanup.
+- Export filtered cases as CSV or download the complete Excel workbook.
+- Optional local retest mode stores separate results and notes in the current browser. The published baseline is not modified.
+
+## Recorded QA summary
+
+| Scope | Pass | Fail | Blocked | Not run | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Live browser QA | 73 | 4 | 10 | 0 | 87 |
+| Additional designed cases | 0 | 0 | 0 | 65 | 65 |
+| **Total** | **73** | **4** | **10** | **65** | **152** |
+
+Executed pass rate: 73 / (73 + 4) = **94.8%**. Blocked and not-run cases are excluded from the pass rate. Final isolated regression passed 96 distinct cases after an unchanged rerun; initial timeouts are recorded rather than hidden.
 
 ## Run locally
 
-1. Download or clone this repository.
-2. Open `testforge-qa-toolkit.html` in a current browser.
-3. Choose Viewer to browse and add test cases or bug reports, or Admin to edit/delete records, update execution status, and view viewer activity recorded in this browser.
+Open `index.html` in a current browser, or serve the directory with a static HTTP server. The legacy `testforge-qa-toolkit.html` entry point opens the same workbench. No account, installation, payment, database or API key is required. GitHub Pages can serve the site from `main` and the repository root.
 
-Movie venues, showtimes, seats, and prices are fictional. Payment is simulated; no real payment is taken. Viewer activity does not sync across devices. The login is a front-end prototype, not secure authentication. Do not reuse its demo password for any real account.
+## Evidence and downloads
 
-## What the project demonstrates
+- [Excel QA workbook](evidence/Valkarei_CRM_QA_Workbook.xlsx)
+- [Test-case CSV](evidence/test-cases.csv)
+- [Defects CSV](evidence/defects.csv)
+- [QA execution report](testforge-e2e-test-run-report.md)
+- [Functional walkthrough and portfolio guide](testforge-portfolio-guide.md)
+- [Machine-readable dataset](data/qa-data.json)
 
-- End-to-end test design for login, movie discovery, showtime selection, seat selection, checkout, and demo payment
-- Positive, negative, and boundary validation scenarios
-- Booking and seat persistence checks
-- A live, color-coded 3D-style test execution chart for Pass, Fail, Not run, and Blocked cases, visible to both admin and viewer
-- Separate Cinema product navigation and a QA Workspace module with Overview, Test cases, and Bug reports
-- Reproducible bug reports with steps, expected and actual results, severity, and visible edit/delete controls with admin-only enforcement
-- Viewer submissions and login activity for admins (same-browser local storage only)
-- HTML, CSS, JavaScript, browser local storage, and Git version-control workflow
+## Safe usage
 
-See `testforge-portfolio-guide.md` for the walkthrough and resume wording, and `testforge-e2e-test-run-report.md` for the tested flows, findings, and remaining Not run cases.
+This is a **static QA evidence workbench**, not a credential-protected test management server or automatic execution engine. The linked live CRM has separate Admin and Viewer authentication. Do not enter real credentials or personal records into QA VALKARIE. Local retest mode is not server authentication and does not update the CRM, repository, or other browsers. All test data is fictional. Destructive and automated test scenarios belong in a dedicated isolated environment. The baseline is a dated QA snapshot, not a claim of current uptime or defect closure.
 
-
-## Optional live preview
-
-After publishing, enable GitHub Pages in Settings → Pages, choose Deploy from a branch, select main and /(root), then save. The index.html entry point opens the app at the Pages site root. This is still a browser-only prototype; viewer activity and booking data stay in each browser.
-
+Valkarei CRM is an independent Salesforce-inspired portfolio project, not affiliated with Salesforce.

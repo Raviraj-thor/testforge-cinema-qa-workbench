@@ -1,40 +1,29 @@
-# TestForge — Cinema Booking QA Workbench
+# Valkarei CRM workflow and QA portfolio guide
 
-TestForge is a lightweight browser based QA planning and defect tracking tool, preloaded with a demo cinema ticket booking scenario. It runs locally as a single HTML file and saves workspace edits in browser local storage.
+## Product flow
 
-## Run it
+1. Authenticate as the provisioned Admin or Viewer. The hosted demo intentionally requires passwords for both; Editor is local-only.
+2. Workspace Home shows counts and grouped pipeline metrics. Search and filters query real persisted fictional records.
+3. Admin creates a lead, qualifies it, then converts it. Conversion creates or links an account and contact, optionally an opportunity, and reflects links on the lead and related-record lists.
+4. Opportunity amount and probability calculate expected revenue. Home metrics recalculate after records change.
+5. Object Manager supports custom object and field definitions. Relationships link parent and child records. Page Layouts affect rendered forms and details.
+6. Lightning App Builder publishes versioned pages. Flow Builder configures record/manual/scheduled/screen workflows. Reports and dashboards query, group and aggregate visible records subject to permissions and audience.
+7. Viewer can read allowed records and reports, without CRM writes or administrative routes. Audit Logs record approved events.
 
-Open `testforge-qa-toolkit.html` in a current browser. No install or server is needed. Choose Admin or Viewer at the login screen. The **Cinema product** page is FilmLane Cinemas, a fictional movie booking mockup with sample Noida cinemas, showtimes, seat selection, contact details, and simulated UPI/card payment outcomes. It gives context for the end-to-end QA cases in the same portal. No real payment is taken.
+The production baseline contained seeded Demo Engagements but no saved reports/dashboards, published custom builder pages or active flows during QA. Some live metadata persistence or activation tests were intentionally blocked; isolated regression covered broader behavior. Calendar, Campaigns, Cases and Form Builder remain planned.
 
-Admin demo login: `ravirajakky@testforge.com` / `forge@tesr123`. Viewer mode requires a name and valid-format email; mobile is optional and, if entered, must be a 10-digit Indian mobile beginning 6–9. Viewers can add new test cases and bug reports. Edit, delete, and execution-status changes remain admin-only and show an admin-only message to viewers. Admins can open Viewer activity to review viewer logins and submissions recorded in that same browser profile; this local HTML file does not sync activity across devices or verify email ownership with OTP.
+## QA VALKARIE walkthrough
 
-The app opens on the Cinema product after login. The sidebar separates the cinema mockup from a collapsible QA Workspace containing Overview, Test cases, and Bug reports. Overview shows a live color-coded extruded pie chart for Pass, Fail, Not run, and Blocked; it responds to slice hover/focus and is available to Admin and Viewer. The suite contains 116 cases covering the viewer/login-to-booking journey, validation boundaries, seat availability, payment, accessibility, and QA workspace workflows. Seeded statuses are 24 Pass, 4 Fail, and 88 Not run. BUG-004 (name accepts numeric, symbol-only, or mixed digit values) and BUG-005 (mobile accepts a number starting outside 6–9) remain open intentionally per request; see TC-093/094 and TC-104/105. The user asked that these two validations not be fixed. BUG-006 through BUG-013 were reproduced, fixed, and regression checked; their linked cases are TC-097 through TC-103 and TC-106. The three QA repro lab checkboxes simulate practice bugs BUG-001 through BUG-003. These are fictional FilmLane examples, not real BookMyShow or District findings.
+1. Open the Overview and compare live and designed scope. Pass rate uses only executed cases.
+2. Open Test cases, choose Viewer or Admin, and apply status or module filters. Search for a case ID.
+3. Open a case for preconditions, test steps, expected result, actual result, status and linked defect.
+4. Open Bug reports to review severity, priority, reproduction, impact and recommended remediation.
+5. Compare isolated regression initial and final results. Confirm cleanup in Data integrity.
+6. Download the Excel report or a filtered CSV. Optional local retest mode records new outcomes separately from the immutable baseline.
+7. Open the separate live CRM link to explore its interface; sign in privately with an authorized assigned role. Do not share passwords or other sensitive data.
 
-The broad booking journey (movie, cinema and showtime, seat selection, checkout) follows common public booking flow descriptions. Movie poster references were supplied by you. FilmLane venues, Noida showtimes, prices, and seat states are fictional examples, not copied live inventory from BookMyShow or District.
+## Portfolio scope
 
-Viewers can add records; admins can edit, delete, and update execution status. **Viewer activity** is admin-only and records viewer logins and submissions within the current browser. **Export JSON** downloads a portable copy of the workspace.
+The workbench is a companion QA artifact for Valkarei CRM, rather than a second CRM implementation. It does not send automated requests to the live application, synchronize retests across devices, or enforce authenticated access. Its static browser-only mode makes the evidence available without a subscription. Historical results are explicitly distinguished from future test designs.
 
-## What it demonstrates
-
-- Translating cinema booking requirements into repeatable tests with preconditions, data, steps, expected result, and priority
-- Capturing reproducible defect reports with environment, severity, expected and actual results, and evidence notes
-- Tracking test execution and issue resolution
-- Filtering records, viewing workspace metrics, saving locally, and exporting structured JSON
-- Building a responsive single page interface with plain HTML, CSS, and JavaScript
-
-## Resume wording
-
-**TestForge — Cinema Booking QA Workbench** | Personal project
-
-- Built a browser based QA workbench around a fictional cinema product, covering viewer entry, movie discovery, showtime selection, seat selection, contact details, and simulated payment.
-- Added structured test case and defect forms, execution status workflows, severity and priority labels, searchable tables, and dashboard metrics.
-- Added three repeatable demo defect switches with matching bug reports so a viewer can reproduce the reported behavior.
-- Implemented local browser persistence and JSON export using vanilla JavaScript, HTML, and CSS.
-
-The login and role gate are a front-end demonstration only. Credentials are included in the page source, and browser-side controls can be bypassed. Do not use this prototype to protect real data or describe its login as secure authentication. Real authentication and email OTP require a backend and email delivery provider.
-
-Describe the sample scenarios as portfolio test design examples. Only describe a defect as a real finding if you reproduced it in a real system and recorded that evidence yourself.
-
-## Current scope
-
-This is a local portfolio tool, not a multi user service. Workspace data stays in that browser profile; clearing browser site data can remove it, so export backups when needed. The JSON export is the supported backup format.
+Source: [Valkarei CRM repository](https://github.com/Raviraj-thor/Valkarei), tested revision e2d2771. See `README.md`, `testforge-e2e-test-run-report.md` and the evidence workbook.
