@@ -1,4 +1,10 @@
 'use strict';
+if (location.hostname.toLowerCase() === 'raviraj-thor.github.io' &&
+    location.pathname.toLowerCase().startsWith('/qa-valkarie/')) {
+  const route = /^#view=(overview|cases|defects|regression|integrity)$/.test(location.hash) ? location.hash : '';
+  location.replace('https://qa-valkarie.onrender.com/' + route);
+} else {
+
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const deny='Only Admin has access to add, edit, delete or import records.';
 let role=null,D=null,page=1,filtered=[],currentView='overview',timer;
@@ -52,3 +58,5 @@ function download(name,text){const url=URL.createObjectURL(new Blob(['\uFEFF'+te
 function csvExport(name,rows,keys){download(name,[keys.map(csvCell).join(','),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n'))}
 $('exportCases').onclick=()=>csvExport('qa-valkarie-test-cases.csv',filtered,['id',...caseKeys,'defect']);$('exportBugs').onclick=()=>csvExport('qa-valkarie-defects.csv',D.bugs,['id',...bugKeys]);
 (async()=>{try{const s=await api('/api/session');if(s.role)await enter(s);else signoutUI()}catch(ex){$('authError').textContent=ex.message}})();
+
+}

@@ -2,6 +2,10 @@
 
 A role-based QA portfolio for the [Valkarei CRM](https://github.com/Raviraj-thor/Valkarei), a Salesforce-inspired CRM. The production QA snapshot includes 152 designed cases: 87 live scenarios (73 passed, 4 failed, 10 blocked) and 65 additional planned cases. It also records three live findings and one regression reliability observation, with 96/96 distinct isolated regression checks passed on the final run.
 
+**Live secure QA workbench:** [Open QA VALKARIE](https://qa-valkarie.onrender.com/)
+
+The original [GitHub Pages entry](https://raviraj-thor.github.io/QA-VALKARIE/) redirects to this authenticated service.
+
 ## Workbench capabilities
 
 - Separate Admin sign in and Viewer entry; Viewer requires name and valid-format email, with optional mobile. Viewer email and mobile are validated but not retained.
